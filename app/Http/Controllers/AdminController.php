@@ -89,7 +89,7 @@ class AdminController extends Controller
                     $c->codigo_proposta,
                     $c->descricao,
                     $c->user ? $c->user->name : 'N/D',
-                    $c->user ? $c->user->sigla : '-',
+                    explode('-', (string) $c->codigo_proposta)[1] ?? '-',
                     $c->cliente ? $c->cliente->nome_fantasia : 'N/D',
                     $c->filial_nome,
                     $c->parceiro ? $c->parceiro->nome : 'N/D',
